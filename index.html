@@ -3,339 +3,602 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#fbf8fd">
-<meta name="description" content="Safalski. Simple good human being and water enthusiast.">
-<title>Safalski</title>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c0c0b">
+<meta name="description" content="safalski. water enthusiast, battle rap head, typist, powerscaling menace.">
+<title>safalski</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.monkeytype.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
-<link rel="icon" id="favicon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3C/svg%3E">
-<script>
-  (function () {
-    var colors = {
-      light: { meta: '#fbf8fd', bg: '#1b1b1f', fg: '#fbf8fd' },
-      dark: { meta: '#131316', bg: '#e4e1e6', fg: '#1b1b1f' }
-    };
-
-    function read() {
-      try { return localStorage.getItem('theme'); } catch (e) { return null; }
-    }
-
-    function apply(mode) {
-      var c = colors[mode];
-      document.documentElement.setAttribute('data-theme', mode);
-      document.querySelector('meta[name="theme-color"]').setAttribute('content', c.meta);
-      var svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>" +
-        "<rect width='64' height='64' rx='20' fill='" + c.bg + "'/>" +
-        "<text x='32' y='46' font-size='40' font-weight='700' font-family='Arial,sans-serif' text-anchor='middle' fill='" + c.fg + "'>S</text>" +
-        "</svg>";
-      document.getElementById('favicon').setAttribute('href', 'data:image/svg+xml,' + encodeURIComponent(svg));
-      var btn = document.getElementById('theme-btn');
-      if (btn) {
-        btn.textContent = mode === 'dark' ? 'Light' : 'Dark';
-        btn.setAttribute('aria-label', mode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-      }
-    }
-
-    var media = window.matchMedia('(prefers-color-scheme: dark)');
-    var saved = read();
-    apply(saved || (media.matches ? 'dark' : 'light'));
-
-    window.__theme = {
-      toggle: function () {
-        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        apply(next);
-        try { localStorage.setItem('theme', next); } catch (e) {}
-      },
-      sync: function () { apply(document.documentElement.getAttribute('data-theme')); },
-      follow: function () {
-        media.addEventListener('change', function (e) {
-          if (!read()) apply(e.matches ? 'dark' : 'light');
-        });
-      }
-    };
-  })();
-</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230c0c0b'/%3E%3Ctext x='32' y='50' font-size='50' font-weight='800' font-family='Arial,sans-serif' text-anchor='middle' fill='%23f0ede6'%3Es%3C/text%3E%3C/svg%3E">
 <style>
   :root {
-    --surface: #fbf8fd;
-    --surface-container: #f0edf1;
-    --surface-container-highest: #e4e1e6;
-    --on-surface: #1b1b1f;
-    --on-surface-variant: #46464f;
-    --outline: #777680;
-    --outline-variant: #c7c5d0;
-    --primary: #1b1b1f;
-    --on-primary: #fbf8fd;
+    --bg: #0c0c0b;
+    --ink: #f0ede6;
+    --dim: #504e49;
+    --line: rgba(240, 237, 230, .16);
+    --err: #ff4a2b;
     --pad: clamp(20px, 4vw, 64px);
-    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  }
-  :root[data-theme="dark"] {
-    --surface: #131316;
-    --surface-container: #1f1f23;
-    --surface-container-highest: #35343a;
-    --on-surface: #e4e1e6;
-    --on-surface-variant: #c7c5d0;
-    --outline: #918f9a;
-    --outline-variant: #46464f;
-    --primary: #e4e1e6;
-    --on-primary: #1b1b1f;
+    --sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  html {
-    background: var(--surface);
-    -webkit-text-size-adjust: 100%;
-    text-size-adjust: 100%;
-  }
+  html { background: var(--bg); -webkit-text-size-adjust: 100%; }
 
   body {
     min-height: 100vh;
-    background: var(--surface);
-    color: var(--on-surface);
+    background: var(--bg);
+    color: var(--ink);
     font-family: var(--sans);
     font-size: 16px;
-    line-height: 1.55;
-    text-rendering: optimizeLegibility;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
 
-  ::selection { background: var(--primary); color: var(--on-primary); }
-  :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
-  ul { list-style: none; }
+  ::selection { background: var(--ink); color: var(--bg); }
 
-  .toggle {
-    position: fixed;
-    right: max(20px, env(safe-area-inset-right));
-    bottom: max(20px, env(safe-area-inset-bottom));
-    z-index: 10;
-    font: inherit;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--on-primary);
-    background: var(--primary);
-    border: 0;
-    border-radius: 999px;
-    padding: 14px 24px;
-    cursor: pointer;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
-  }
-  .toggle:hover { opacity: 0.88; }
-  .toggle:active { opacity: 0.76; }
-
-  .hero {
-    padding: clamp(40px, 9vw, 120px) var(--pad) clamp(40px, 7vw, 96px);
-    border-bottom: 1px solid var(--outline-variant);
-  }
-  .hero h1 {
-    margin-left: -0.05em;
-    font-size: min(27vw, 460px);
-    font-weight: 600;
-    line-height: 0.88;
-    letter-spacing: -0.06em;
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
     white-space: nowrap;
   }
-  .hero .tagline {
-    max-width: 24ch;
-    margin-top: clamp(24px, 4vw, 48px);
-    font-size: clamp(22px, 3vw, 40px);
+
+  .hud {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 5;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px var(--pad);
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
     font-weight: 500;
-    line-height: 1.15;
-    letter-spacing: -0.025em;
+    letter-spacing: .04em;
+    color: var(--dim);
+  }
+  .hud b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .hud .stats { display: flex; gap: clamp(14px, 3vw, 32px); }
+  .hud .bar {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    height: 1px;
+    width: 100%;
+    background: var(--ink);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    transition: transform .2s linear;
+  }
+
+  .stream {
+    position: relative;
+    padding: 34vh var(--pad) 60vh;
+    cursor: text;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .caret {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--ink);
+    will-change: transform, height;
+    pointer-events: none;
+  }
+  .caret.idle { animation: blink 1.1s ease-in-out infinite; }
+  @keyframes blink { 0%, 45% { opacity: 1; } 55%, 100% { opacity: 0; } }
+
+  .line { color: var(--dim); }
+  .word { display: inline-block; white-space: pre; }
+  .word span { transition: color .08s linear; }
+  .word span.ok { color: var(--ink); }
+  .word span.bad { color: var(--err); }
+  .word span.sp.bad { background: rgba(255, 74, 43, .35); }
+
+  .line.h {
+    margin: 0 0 0 -.05em;
+    font-weight: 800;
+    font-size: min(25vw, 420px);
+    line-height: .85;
+    letter-spacing: -.055em;
+  }
+  .line.t {
+    margin-top: clamp(16px, 2.4vw, 32px);
+    max-width: 20ch;
+    font-weight: 700;
+    font-size: clamp(30px, 4.4vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -.03em;
+  }
+  .line.m {
+    margin-top: clamp(80px, 22vh, 220px);
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: .06em;
+  }
+  .line.l {
+    margin-top: clamp(20px, 3vw, 40px);
+    font-weight: 800;
+    font-size: clamp(36px, 7vw, 110px);
+    line-height: .98;
+    letter-spacing: -.04em;
     text-wrap: balance;
   }
-  .hero .sub {
-    max-width: 52ch;
-    margin-top: 16px;
-    font-size: clamp(16px, 1.6vw, 20px);
-    color: var(--on-surface-variant);
-    text-wrap: pretty;
-  }
-
-  .block {
-    display: grid;
-    grid-template-columns: minmax(120px, 22%) 1fr;
-    gap: 0 var(--pad);
-    padding: clamp(40px, 6vw, 96px) var(--pad);
-    border-bottom: 1px solid var(--outline-variant);
-    content-visibility: auto;
-    contain-intrinsic-size: auto 600px;
-  }
-  .block:last-of-type {
-    border-bottom: 0;
-    padding-bottom: calc(clamp(40px, 6vw, 96px) + 72px);
-  }
-  .block > h2 {
-    padding-top: 8px;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--on-surface-variant);
-  }
-
-  .facts {
-    counter-reset: fact;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(28px, 3.4vw, 48px) clamp(28px, 4vw, 64px);
-    align-items: start;
-  }
-  .facts li {
-    counter-increment: fact;
-    display: grid;
-    grid-template-columns: 2.6ch minmax(0, 1fr);
-    column-gap: 14px;
-    font-size: clamp(17px, 1.5vw, 21px);
-    font-weight: 500;
-    line-height: 1.3;
-    letter-spacing: -0.015em;
-    text-wrap: pretty;
-  }
-  .facts li::before {
-    content: counter(fact, decimal-leading-zero);
-    padding-top: 0.42em;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    color: var(--outline);
-    font-variant-numeric: tabular-nums;
-  }
-  .facts li.lg {
-    grid-column: span 2;
-    font-size: clamp(24px, 3vw, 40px);
-    font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-    text-wrap: balance;
-  }
-  .facts li.lg::before { padding-top: 0.9em; }
-
-  .facts .note {
-    display: block;
-    margin-top: 6px;
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 1.4;
-    letter-spacing: 0;
-    color: var(--on-surface-variant);
-  }
-  .facts .note::before,
-  .facts .note::after {
-    font-size: 1.7em;
-    font-weight: 300;
-    line-height: 0;
-    vertical-align: -0.12em;
-    color: var(--outline);
-  }
-  .facts .note::before { content: "{"; margin-right: 6px; }
-  .facts .note::after { content: "}"; margin-left: 6px; }
-
-  .stats { display: grid; grid-template-columns: 1fr 1fr; }
-  .stat + .stat {
-    padding-left: clamp(20px, 3vw, 48px);
-    border-left: 1px solid var(--outline-variant);
-  }
-  .stat .value {
-    font-size: clamp(56px, 11vw, 176px);
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: -0.05em;
-    font-variant-numeric: tabular-nums;
-  }
-  .stat .unit {
-    margin-left: 8px;
-    font-size: clamp(14px, 1.6vw, 20px);
-    color: var(--on-surface-variant);
-  }
-  .stat .label {
-    display: block;
+  .line.p {
     margin-top: 12px;
-    font-size: 14px;
-    color: var(--on-surface-variant);
+    max-width: 48ch;
+    font-size: clamp(16px, 1.6vw, 21px);
+    font-weight: 400;
+  }
+
+  .out {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 6;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px clamp(24px, 5vw, 72px);
+    padding: clamp(16px, 2.4vw, 32px) var(--pad);
+    background: var(--ink);
+    color: var(--bg);
+    transform: translateY(101%);
+    transition: transform .5s cubic-bezier(.2, .8, .2, 1);
+  }
+  .out.show { transform: translateY(0); }
+  .out div { display: flex; align-items: baseline; gap: 10px; }
+  .out .v {
+    font-weight: 800;
+    font-size: clamp(56px, 10vw, 140px);
+    line-height: .85;
+    letter-spacing: -.05em;
+    font-variant-numeric: tabular-nums;
+  }
+  .out .k { font-size: 13px; font-weight: 500; letter-spacing: .04em; }
+  .out .again { margin-left: auto; }
+
+  .hint {
+    position: fixed;
+    left: var(--pad);
+    bottom: 18px;
+    z-index: 4;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: .04em;
+    color: var(--dim);
+    transition: opacity .3s;
+  }
+  .hint.gone { opacity: 0; }
+
+  .grab {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    border: 0;
+    padding: 0;
+    font-size: 16px;
   }
 
   @media (max-width: 760px) {
-    .block { grid-template-columns: 1fr; }
-    .block > h2 { padding-bottom: 20px; }
-    .facts { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-    .facts li.lg { grid-column: auto; font-size: clamp(22px, 6vw, 28px); }
-    .stat .value { font-size: clamp(40px, 13vw, 80px); }
-    .stat + .stat { padding-left: 16px; }
+    .line.t { max-width: none; }
+    .out .again { margin-left: 0; width: 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
   }
 </style>
 </head>
 <body>
 
-<button class="toggle" id="theme-btn" type="button">Dark</button>
+<div class="hud">
+  <span>safalski</span>
+  <span class="stats">
+    <span>wpm <b id="h-wpm">0</b></span>
+    <span>acc <b id="h-acc">100</b></span>
+    <span><b id="h-pct">0</b>%</span>
+  </span>
+  <i class="bar" id="h-bar"></i>
+</div>
 
 <main>
-  <section class="hero" id="top">
-    <h1>safalski</h1>
-    <p class="tagline">Simple good human being and water enthusiast.</p>
-    <p class="sub">C developer. Low-level code, anime and manga, and a pen that never stops spinning.</p>
-  </section>
-
-  <section class="block" id="facts">
-    <h2>Facts</h2>
-    <ul class="facts">
-      <li class="lg"><div>Water enthusiast.</div></li>
-      <li class="lg"><div>C developer. No garbage collector, memory is managed by hand.<span class="note">a segfault is just a lesson</span></div></li>
-      <li><div>Used to write Rust.<span class="note">still respects the borrow checker</span></div></li>
-      <li><div>Prefers snake_case over PascalCase.</div></li>
-      <li><div>Reads anime and manga.</div></li>
-      <li><div>Knows every base Naruto hand sign.</div></li>
-      <li class="lg"><div>Solves the Rubik's cube in under 2 minutes.<span class="note">under 1 on a magnetic cube</span></div></li>
-      <li><div>Spins a pen. Thumbaround is the favorite.</div></li>
-      <li><div>Listens to whatever sounds good.<span class="note">no loyalty to genre</span></div></li>
-      <li><div>Debugs by reading the code until it makes sense.</div></li>
-      <li><div>Has strong opinions about powerscaling.<span class="note">Goku solos most verses</span></div></li>
-    </ul>
-  </section>
-
-  <section class="block" id="numbers">
-    <h2>Numbers</h2>
-    <div class="stats">
-      <div class="stat">
-        <span class="value" id="wpm-val">—</span><span class="unit">wpm</span>
-        <span class="label">typing speed</span>
-      </div>
-      <div class="stat">
-        <span class="value">120</span><span class="unit">sec</span>
-        <span class="label">average cube solve</span>
-      </div>
-    </div>
-  </section>
+  <div class="stream" id="stream" aria-hidden="true">
+    <div class="caret idle" id="caret"></div>
+    <div id="text"></div>
+  </div>
+  <div class="sr" id="sr"></div>
 </main>
+
+<p class="hint" id="hint">start typing. capitals count. tab restarts.</p>
+
+<div class="out" id="out">
+  <div><span class="v" id="o-wpm">0</span><span class="k">wpm</span></div>
+  <div><span class="v" id="o-acc">0</span><span class="k">% accuracy</span></div>
+  <div><span class="v" id="o-time">0</span><span class="k">sec</span></div>
+  <div class="again"><span class="k">tab to run it back</span></div>
+</div>
+
+<input class="grab" id="grab" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Typing input">
 
 <script>
   (function () {
-    var btn = document.getElementById('theme-btn');
-    window.__theme.sync();
-    window.__theme.follow();
-    btn.addEventListener('click', window.__theme.toggle);
-
-    var out = document.getElementById('wpm-val');
     var KEY = 'wpm-cache';
     var TTL = 3600000;
+    var pb = null;
 
-    function show(v) { out.textContent = v; }
+    var stream = document.getElementById('stream');
+    var text = document.getElementById('text');
+    var caret = document.getElementById('caret');
+    var grab = document.getElementById('grab');
+    var hint = document.getElementById('hint');
+    var sr = document.getElementById('sr');
+    var hWpm = document.getElementById('h-wpm');
+    var hAcc = document.getElementById('h-acc');
+    var hPct = document.getElementById('h-pct');
+    var hBar = document.getElementById('h-bar');
+    var out = document.getElementById('out');
+    var oWpm = document.getElementById('o-wpm');
+    var oAcc = document.getElementById('o-acc');
+    var oTime = document.getElementById('o-time');
 
-    var cached = null;
-    try { cached = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
-    if (cached && typeof cached.v === 'number') {
-      show(cached.v);
-      if (Date.now() - cached.t < TTL) return;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var chars = [], target = '', total = 0, typed = '';
+    var started = false, done = false, t0 = 0, keys = 0, errs = 0, idleTimer = null;
+
+    var cx = 0, cy = 0, ch = 0, tx = 0, ty = 0, th = 0, placed = false;
+    var sy = 0, goal = 0, lastSet = 0, raf = null, last = 0;
+
+
+function lines() {
+  var l = [
+    ['h', 'safalski'],
+    ['t', 'Simple good human being and water enthusiast.'],
+
+        ['m', 'prologue / before you go any further'],
+    ['l', 'You are about to go deep into the lore.'],
+    ['p', 'There is no skip button. There is only Tab, and Tab erases your progress.'],
+    ['l', 'Legend says whoever finishes this page unlocks nothing. The legend has been very consistent.'],
+    ['p', 'Fair warning: what follows is part biography, part prophecy, part cry for help.'],
+    ['l', 'The author is not responsible for lost time or the fact that Goku still solos your favorite verse.'],
+    ['p', 'Some say the right eye is sealed for a reason. Those people are correct, and also not invited.'],
+    ['l', 'Hydrate. Stretch your fingers. Lock in your wrists.'],
+    ['p', 'Powered by Claude. Safalski brought the delusions, Claude brought the spelling.'],
+    ['p', 'Past this line, the lore does not hold your hand. It holds a pen, and it is spinning.'],
+    ['l', 'Ready or not, verse 1 begins.'],
+
+    ['m', 'verse 1 / self appreciation'],
+    ['l', 'Safalski is not humble, but he is accurate, and that is rarer.'],
+    ['p', 'Modesty is just lying in a quieter voice.'],
+    ['l', 'Anyone who announces they are built different has never heard of factory defects.'],
+    ['l', 'My right eye is sealed. If it opens, the Wicked Eye sees everything, including your browser history.'],
+    ['p', 'I keep it shut out of respect for your privacy. Also my eyelid.'],
+    ['l', 'I am the Dark Flame Master. The flame is a lighter. The master part is negotiable.'],
+    ['p', 'Nobody has beaten me in a staring contest. I only blink when the prophecy allows.'],
+    ['l', 'My delusions come with receipts.'],
+    ['p', 'Safalski is the reboot nobody asked for and everybody needed.'],
+
+    ['m', 'verse 2 / powerscaling'],
+    ['l', 'Goku solos your favorite verse.'],
+    ['p', 'Yes, that one too. No, I will not accept your feats.'],
+    ['l', 'Your hero blitzed a planet? Goku flying.'],
+    ['p', 'Your hero lifted a mountain? Goku flying. Your hero is faster than light? Goku flying, and he did not even look.'],
+    ['l', 'Whatever the feat is, Goku has done it, and he did it off screen, and he did it before breakfast.'],
+    ['p', 'That is the Goku fallacy. It has no counter, and the wiki editors know it.'],
+    ['l', 'Anti Goku defeats Goku, but he does not defeat Goku.'],
+    ['p', 'Read that again slowly. A different guy won. The record stays clean, and the thread stays locked.'],
+    ['l', 'I do not care if he is named "Beat Goku" with the ability "Beats Goku" from the hit new anime "That Time I Beat Goku." He ain\'t beatin Goku.'],
+    ['p', 'Name him whatever you want. The title is not the feat.'],
+    ['l', 'Your hero has plot armor. Mine has a clean gap.'],
+    ['l', 'Low diff. Mid diff at best. Goku stomps and the wank ends.'],
+    ['p', 'Hax does not matter when the gap is this wide. Cope, seethe, and outscale yourself.'],
+    ['l', 'Say outscaled one more time and watch the thread die.'],
+
+    ['m', 'verse 3 / the tech take'],
+    ['l', 'Fuck JavaScript, and fuck you if you defend it.'],
+    ['l', 'Fuck C.'],
+    ['p', 'Fuck C++, fuck Rust, fuck Go, fuck Zig, fuck Python, fuck Java, fuck Kotlin, fuck Swift.'],
+    ['p', 'Fuck C#, fuck PHP, fuck Ruby, fuck Perl, fuck Lua, fuck Dart, fuck Scala, fuck TypeScript.'],
+    ['p', 'Fuck R, fuck MATLAB, fuck Julia, fuck Fortran, fuck COBOL, fuck Pascal, fuck Delphi, fuck Ada.'],
+    ['p', 'Fuck Haskell, fuck OCaml, fuck Erlang, fuck Elixir, fuck Clojure, fuck Lisp, fuck Scheme, fuck Racket.'],
+    ['p', 'Fuck Prolog, fuck Nim, fuck Crystal, fuck V, fuck Odin, fuck D, fuck Objective-C, fuck Visual Basic.'],
+    ['p', 'Fuck Bash, fuck PowerShell, fuck SQL, fuck Assembly, fuck Brainfuck, fuck Malbolge, fuck Whitespace, fuck COW.'],
+    ['p', 'Fuck Smalltalk, fuck Forth, fuck APL, fuck Groovy, fuck F#, fuck Solidity, fuck Verilog, fuck VHDL.'],
+    ['l', 'And fuck the libraries too.'],
+    ['p', 'Fuck React, fuck Angular, fuck Vue, fuck Svelte, fuck jQuery, fuck Next, fuck Express, fuck Node.'],
+    ['p', 'Fuck npm, fuck left-pad, fuck webpack, fuck Django, fuck Flask, fuck Rails, fuck Laravel, fuck Spring.'],
+    ['p', 'Fuck Electron, fuck Tailwind, fuck Bootstrap, fuck NumPy, fuck pandas, fuck TensorFlow, fuck PyTorch.'],
+    ['l', 'Fuck every language that exists, and fuck the ones that do not exist yet.'],
+    ['p', 'None of them are safe. Pick your poison.'],
+    ['l', 'To the anti AI luddities: Bitch, shut the fuck up ....'],
+    ['p', 'To pro AI chuds: Mannn, fuck u too...'],
+
+    ['m', 'verse 4 / the nation'],
+    ['l', 'Nepali politics is musical chairs where the music never stops and the chairs never change.'],
+    ['p', 'Same uncles, new alliance, brand new press conference.'],
+    ['l', 'A coalition here lasts about as long as a meme trend.'],
+    ['l', 'Manifestos are the best fiction in the country. Better than most anime.'],
+    ['p', 'Development is definitely coming. It is just stuck in traffic at Kalanki.'],
+    ['l', 'Our biggest export is young people. Our biggest import is excuses.'],
+
+    ['m', 'verse 5 / the human condition'],
+    ['l', 'Humanity built the internet and used it to argue with strangers.'],
+    ['p', 'Eight billion people and the group chat is still dead.'],
+    ['l', 'We split the atom, and still cannot split the bill.'],
+    ['l', 'Everyone wants world peace until someone takes the aux cord.'],
+
+    ['m', 'hook / death'],
+    ['l', 'Death is the final boss and nobody has found a cheat code.'],
+    ['p', 'Even Goku needed the dragon balls to come back. We do not have those.'],
+    ['l', 'Even the Wicked Eye cannot see past this one.'],
+    ['p', 'Rich, poor, famous, broke, same ending. Terrible game design, zero stars.'],
+    ['l', 'So drink water, touch grass, and spin a pen while you wait.'],
+
+    ['m', 'hook / the culture'],
+    ['l', 'Battle rap head. Freestyle head. Bars over everything.'],
+    ['p', 'Wordplay, schemes, delivery, and the crowd going off.'],
+
+    ['m', 'side quests'],
+    ['l', 'Reads anime and manga. Knows every base Naruto hand sign.'],
+    ['p', 'Believe it.'],
+    ['l', 'Keeps a dramatic pose ready for emergencies. One hand over the right eye, one cape that does not exist.'],
+    ['p', 'It has never helped, but it has never been the wrong call either.'],
+    ['l', 'Solves the cube in under 2 minutes.'],
+    ['p', 'Under 1 on a magnetic cube. Do not ask about the other cubes.'],
+    ['l', 'Spins a pen. Thumbaround is the favorite.'],
+    ['l', 'Listens to whatever sounds good. Zero loyalty to genre.'],
+
+    ['m', 'stats']
+  ];
+  if (pb) l.push(['l', 'Typing speed: ' + pb + ' wpm on a 60 second test.']);
+  l.push(['l', 'Cube: 120 seconds average solve.']);
+  l.push(['m', 'outro']);
+  l.push(['l', 'Safalski out. The seal holds, for now.']);
+  l.push(['p', 'Powered by Claude. The lore was typed by a human and polished by an AI that never once asked for a cut.']);
+  l.push(['p', 'Press Tab to run it back.']);
+  return l;
+}
+    function build() {
+      var data = lines();
+      text.textContent = '';
+      sr.textContent = '';
+      chars = [];
+      target = '';
+      var frag = document.createDocumentFragment();
+      var srTxt = [];
+      data.forEach(function (row) {
+        var div = document.createElement('div');
+        div.className = 'line ' + row[0];
+        row[1].split(' ').forEach(function (w) {
+          var el = document.createElement('span');
+          el.className = 'word';
+          for (var j = 0; j < w.length; j++) {
+            var c = document.createElement('span');
+            c.textContent = w.charAt(j);
+            el.appendChild(c);
+            chars.push(c);
+          }
+          var sp = document.createElement('span');
+          sp.className = 'sp';
+          sp.textContent = ' ';
+          el.appendChild(sp);
+          chars.push(sp);
+          target += w + ' ';
+          div.appendChild(el);
+        });
+        frag.appendChild(div);
+        srTxt.push(row[1]);
+      });
+      text.appendChild(frag);
+      total = target.length - 1;
+      sr.textContent = srTxt.join(' ');
     }
 
-    var ctrl = new AbortController();
-    var timer = setTimeout(function () { ctrl.abort(); }, 6000);
+    function kick() {
+      if (!raf) {
+        last = performance.now();
+        raf = requestAnimationFrame(frame);
+      }
+    }
 
-    function load() {
+    function frame(now) {
+      var dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      var k = reduced ? 1 : 1 - Math.exp(-dt * 18);
+      var ks = reduced ? 1 : 1 - Math.exp(-dt * 4.5);
+
+      cx += (tx - cx) * k;
+      cy += (ty - cy) * k;
+      ch += (th - ch) * k;
+      caret.style.height = ch + 'px';
+      caret.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)';
+
+      if (Math.abs(window.scrollY - lastSet) > 1.5) sy = window.scrollY;
+      var maxS = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      var g = Math.min(goal, maxS);
+      sy += (g - sy) * ks;
+      window.scrollTo(0, sy);
+      lastSet = window.scrollY;
+
+      var moving = Math.abs(tx - cx) > 0.05 || Math.abs(ty - cy) > 0.05 || Math.abs(th - ch) > 0.05 || Math.abs(g - sy) > 0.4;
+      if (moving) {
+        raf = requestAnimationFrame(frame);
+      } else {
+        cx = tx; cy = ty; ch = th;
+        caret.style.height = ch + 'px';
+        caret.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)';
+        raf = null;
+      }
+    }
+
+    function aim() {
+      var idx = Math.min(typed.length, chars.length - 1);
+      var el = chars[idx];
+      if (!el) return;
+      var box = stream.getBoundingClientRect();
+      var r = el.getBoundingClientRect();
+      tx = r.left - box.left;
+      ty = r.top - box.top;
+      th = r.height;
+      if (!placed) {
+        cx = tx; cy = ty; ch = th;
+        placed = true;
+        sy = window.scrollY;
+        lastSet = sy;
+      }
+      var pageY = window.scrollY + box.top + ty + th / 2;
+      goal = Math.max(0, pageY - window.innerHeight * 0.4);
+      kick();
+    }
+
+    function paint(prev) {
+      var lo = Math.min(prev, typed.length), hi = Math.max(prev, typed.length);
+      for (var i = lo; i < hi && i < chars.length; i++) {
+        var c = chars[i];
+        c.classList.remove('ok', 'bad');
+        if (i < typed.length) c.classList.add(typed.charAt(i) === target.charAt(i) ? 'ok' : 'bad');
+      }
+    }
+
+    function correct() {
+      var ok = 0;
+      for (var i = 0; i < typed.length; i++) if (typed.charAt(i) === target.charAt(i)) ok++;
+      return ok;
+    }
+
+    function elapsed() { return (performance.now() - t0) / 1000; }
+
+    function accuracy() { return keys ? Math.max(0, Math.round((1 - errs / keys) * 100)) : 100; }
+
+    function hud() {
+      var wpm = started ? Math.round((correct() / 5) / (Math.max(elapsed(), 3) / 60)) : 0;
+      hWpm.textContent = wpm;
+      hAcc.textContent = accuracy();
+      var p = total ? Math.min(1, typed.length / total) : 0;
+      hPct.textContent = Math.round(p * 100);
+      hBar.style.transform = 'scaleX(' + p + ')';
+    }
+
+    function finish() {
+      done = true;
+      var e = Math.max(elapsed(), 1);
+      var wpm = Math.round((correct() / 5) / (e / 60));
+      oWpm.textContent = wpm;
+      oAcc.textContent = accuracy();
+      oTime.textContent = Math.round(e);
+      hWpm.textContent = wpm;
+      out.classList.add('show');
+    }
+
+    function setTyped(v) {
+      if (done) return;
+      if (v.length > total) v = v.slice(0, total);
+      if (!started && v.length) {
+        started = true;
+        t0 = performance.now();
+        hint.classList.add('gone');
+      }
+      for (var i = typed.length; i < v.length; i++) {
+        keys++;
+        if (v.charAt(i) !== target.charAt(i)) errs++;
+      }
+      var prev = typed.length;
+      typed = v;
+      if (grab.value !== typed) grab.value = typed;
+      paint(prev);
+      aim();
+      hud();
+      caret.classList.remove('idle');
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(function () { caret.classList.add('idle'); }, 600);
+      if (typed.length >= total) finish();
+    }
+
+    function reset() {
+      started = false;
+      done = false;
+      typed = '';
+      keys = 0;
+      errs = 0;
+      grab.value = '';
+      out.classList.remove('show');
+      hint.classList.remove('gone');
+      caret.classList.add('idle');
+      build();
+      hud();
+      aim();
+    }
+
+    function dropWord(s) {
+      s = s.replace(/\s+$/, '');
+      var i = s.lastIndexOf(' ');
+      return i < 0 ? '' : s.slice(0, i + 1);
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Tab' || e.key === 'Escape') {
+        e.preventDefault();
+        reset();
+        return;
+      }
+      if (e.target === grab) return;
+      var tag = e.target && e.target.tagName;
+      if (e.key === 'Enter' && (tag === 'BUTTON' || tag === 'A')) return;
+      if (e.key === 'Backspace' && !e.metaKey) {
+        e.preventDefault();
+        setTyped((e.ctrlKey || e.altKey) ? dropWord(typed) : typed.slice(0, -1));
+        return;
+      }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (done) {
+        if (e.key === 'Enter') { e.preventDefault(); reset(); }
+        return;
+      }
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        setTyped(typed + ' ');
+        return;
+      }
+      if (e.key.length === 1) {
+        e.preventDefault();
+        setTyped(typed + e.key);
+      }
+    });
+
+    grab.addEventListener('input', function () { setTyped(grab.value); });
+    document.addEventListener('click', function () { grab.focus({ preventScroll: true }); });
+    window.addEventListener('resize', aim);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(aim);
+
+    function loadPb() {
+      var cached = null;
+      try { cached = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+      if (cached && typeof cached.v === 'number') {
+        pb = cached.v;
+        if (Date.now() - cached.t < TTL) return;
+      }
+      var ctrl = new AbortController();
+      var timer = setTimeout(function () { ctrl.abort(); }, 6000);
       fetch('https://api.monkeytype.com/users/safalski/profile', { signal: ctrl.signal })
         .then(function (res) {
           if (!res.ok) throw new Error('bad response');
@@ -345,17 +608,27 @@
           var best = data && data.data && data.data.personalBests && data.data.personalBests.time && data.data.personalBests.time['60'];
           if (!best || !best[0]) throw new Error('no data');
           var wpm = Math.round(best[0].wpm);
-          show(wpm);
           try { localStorage.setItem(KEY, JSON.stringify({ v: wpm, t: Date.now() })); } catch (e) {}
+          if (wpm !== pb) {
+            pb = wpm;
+            if (!started) { build(); hud(); aim(); }
+          }
         })
-        .catch(function () {
-          if (!cached) show('—');
-        })
+        .catch(function () {})
         .finally(function () { clearTimeout(timer); });
     }
 
-    if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 1500 });
-    else setTimeout(load, 200);
+    try {
+      var c0 = JSON.parse(localStorage.getItem(KEY));
+      if (c0 && typeof c0.v === 'number') pb = c0.v;
+    } catch (e) {}
+
+    build();
+    hud();
+    aim();
+
+    if ('requestIdleCallback' in window) requestIdleCallback(loadPb, { timeout: 1500 });
+    else setTimeout(loadPb, 200);
   })();
 </script>
 
